@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Đồng Cỏ Xanh — Thử Thách 10 Vùng Đất</title>
+  <title>Đồng Cỏ Xanh — Dành Tặng Ngọc Trang</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,8 +160,8 @@
   <canvas id="scene-canvas"></canvas>
 
   <!-- Floating Character Speech Bubbles -->
-  <div id="girl-speech-bubble" class="speech-bubble hidden">Đi dạo một vòng xem có gì hay ho nào~</div>
-  <div id="boy-speech-bubble" class="speech-bubble hidden">Qua đây thử sức với mấy mini-game nè!</div>
+  <div id="girl-speech-bubble" class="speech-bubble hidden">Ngọc Trang đi dạo một vòng xem có gì hay ho nào~</div>
+  <div id="boy-speech-bubble" class="speech-bubble hidden">Ngọc Trang qua đây thử sức với mấy mini-game của Minh Đạt nè!</div>
 
   <!-- Top HUD (Shown during exploration) -->
   <header id="hud-top" class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-5 pointer-events-none hidden">
@@ -174,11 +174,11 @@
               ✦
             </span>
             <h2 id="hud-note-title" class="text-xs sm:text-sm font-bold tracking-wide text-pink-200">
-              Nhật Ký Đồng Cỏ Xanh
+              Đồng Cỏ Xanh — Dành Cho Ngọc Trang
             </h2>
           </div>
           <p id="hud-note-body" class="text-xs sm:text-[13px] leading-relaxed opacity-90">
-            Chào mừng tới khu vực khám phá! Hoàn thành thử thách ở từng map để mở khóa rương thưởng ăn vặt & đi chơi nhé~
+            Chào Ngọc Trang! Minh Đạt làm nhỏ 10 thử thách trên đồng cỏ này — vượt qua từng map để mở rương nhận phiếu ăn vặt & đi chơi nha~
           </p>
         </div>
 
@@ -269,7 +269,7 @@
       </h1>
 
       <p class="text-xs sm:text-base text-slate-100/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] leading-relaxed max-w-md mx-auto mb-7">
-        Chinh phục 10 thử thách trên đồng cỏ — Mở rương săn phiếu ăn vặt & đi chơi
+        Mini-game 10 thử thách Minh Đạt làm riêng cho Ngọc Trang — Chơi xong nhớ chốt kèo đổi phiếu nha!
       </p>
 
       <div class="flex flex-col items-center justify-center gap-3">
@@ -432,9 +432,9 @@
 
         <!-- Reward Coupon Card Revealed After Wish -->
         <div id="gift-reward-box" class="hidden mb-6 rounded-2xl bg-gradient-to-r from-amber-400/20 via-pink-500/20 to-purple-500/20 border border-amber-300/45 p-4 text-center shadow-lg">
-          <div class="text-[11px] uppercase tracking-wider font-bold text-amber-200 mb-1">🎁 Phiếu Phần Thưởng Vượt Ải</div>
+          <div class="text-[11px] uppercase tracking-wider font-bold text-amber-200 mb-1">🎁 Phiếu Phần Thưởng Dành Cho Ngọc Trang</div>
           <div id="gift-reward-title" class="text-lg sm:text-xl font-bold text-white mb-1">🧋 1 Ly Trà Sữa Full Topping</div>
-          <div id="gift-reward-desc" class="text-xs text-purple-100/85">Chụp màn hình gửi tớ để chốt kèo đổi thưởng nha!</div>
+          <div id="gift-reward-desc" class="text-xs text-purple-100/85">Chụp màn hình gửi Minh Đạt để chốt kèo đổi thưởng nha!</div>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
@@ -577,150 +577,100 @@
   <script>
     /**
      * =========================================================================
-     * ĐỒNG CỎ XANH — 3D Interactive Web Gift Game (10 Progressive Maps)
-     * Three.js r128 compatible + Procedural Anime-Style Polaroids + Music Box
+     * KHU VỰC TỰ THÊM ẢNH CỦA BẠN (NGỌC TRANG & MINH ĐẠT)
+     * Hướng dẫn: Thay chữ null thành link ảnh online ("https://...")
+     * hoặc đường dẫn ảnh cùng thư mục ("./anh1.jpg") ở từng khung bên dưới!
      * =========================================================================
      */
+    const DANH_SACH_ANH = [
+      {
+        title: "Trạm Khởi Hành",
+        caption: "Chào Ngọc Trang tới với bản đồ 10 thử thách của Minh Đạt!",
+        imageUrl: "./anhtrang1.jpg"
+      },
+      {
+        title: "Góc Chill Gió Mát",
+        caption: "Đứng đây hóng gió một chút rồi chạy tiếp qua rương quà nha.",
+        imageUrl: "./anhtrang2.jpg"
+      },
+      {
+        title: "Đồi Cỏ Xanh",
+        caption: "Cảnh đẹp thế này mà không rủ Ngọc Trang đi dạo thì hơi phí.",
+        imageUrl: "./anhtrang3.jpg"
+      },
+      {
+        title: "Bầu Trời Đêm Sao",
+        caption: "Lâu lâu đổi gió ngắm sao trên map một chút cho đỡ căng thẳng.",
+        imageUrl: "./anhtrang4.jpg"
+      },
+      {
+        title: "Trạm Nạp Năng Lượng",
+        caption: "Chơi game mệt rồi thì nhớ đổi phiếu trà sữa của Minh Đạt nha!",
+        imageUrl: "./anhtrang5.jpg"
+      },
+      {
+        title: "Khoảnh Khắc Bình Yên",
+        caption: "Tự nhiên thấy mấy lúc nói chuyện với Ngọc Trang cũng vui phết.",
+        imageUrl: "./anhtrang6.jpg"
+      },
+      {
+        title: "Vườn Bướm Ánh Sao",
+        caption: "Bấm phím F vung vợt bắt bướm thử xem có trúng không nào.",
+        imageUrl: "./anhtrang7.jpg"
+      },
+      {
+        title: "Một Chiếc Hẹn Nhỏ",
+        caption: "Tích đủ phiếu rồi thì hôm nào triển khai kèo ăn vặt thôi!",
+        imageUrl: "./anhtrang8.jpg"
+      },
+      {
+        title: "Chặng Nước Rút",
+        caption: "Sắp tới map cuối rồi, cố lên Ngọc Trang hệ khéo tay!",
+        imageUrl: "./anhtrang9.jpg"
+      },
+      {
+        title: "Cổng Về Đích",
+        caption: "Chúc mừng Ngọc Trang tới trạm cuối — rương VIP đang chờ phía trước!",
+        imageUrl: "./anhtrang10.jpg"
+      }
+    ];
+
+    const MEMORY_PRESET_STYLES = [
+      { x: -10.5, z: -6.5,  hairColor: "#4a2c40", outfitColor: "#f472b6", bgTop: "#fce7f3", bgBottom: "#ddd6fe", accents: "hearts" },
+      { x:  10.5, z: -6.5,  hairColor: "#3b2838", outfitColor: "#fb7185", bgTop: "#e0f2fe", bgBottom: "#fbcfe8", accents: "sparkles" },
+      { x: -14.0, z: -14.5, hairColor: "#58355e", outfitColor: "#c084fc", bgTop: "#fef3c7", bgBottom: "#fbcfe8", accents: "petals" },
+      { x:  14.0, z: -14.5, hairColor: "#2e1f3d", outfitColor: "#60a5fa", bgTop: "#ede9fe", bgBottom: "#bae6fd", accents: "stars" },
+      { x: -11.5, z: -22.5, hairColor: "#6b3e4e", outfitColor: "#f9a8d4", bgTop: "#ffedd5", bgBottom: "#fce7f3", accents: "hearts" },
+      { x:  11.5, z: -22.5, hairColor: "#432842", outfitColor: "#a78bfa", bgTop: "#d1fae5", bgBottom: "#e0e7ff", accents: "sparkles" },
+      { x: -17.5, z: -2.0,  hairColor: "#523249", outfitColor: "#f43f5e", bgTop: "#fae8ff", bgBottom: "#fed7aa", accents: "petals" },
+      { x:  17.5, z: -2.0,  hairColor: "#3a243b", outfitColor: "#ec4899", bgTop: "#dbeafe", bgBottom: "#f5d0fe", accents: "stars" },
+      { x:  -8.5, z: -31.0, hairColor: "#4f2d48", outfitColor: "#fb923c", bgTop: "#fef9c3", bgBottom: "#fbcfe8", accents: "hearts" },
+      { x:   8.5, z: -31.0, hairColor: "#362038", outfitColor: "#e879f9", bgTop: "#fce7f3", bgBottom: "#c7d2fe", accents: "sparkles" }
+    ];
 
     const DEFAULT_CONFIG = {
-      greeting: "Phá Đảo 10 Map Rồi Nè!",
-      noteTitle: "Nhật Ký Đồng Cỏ Xanh",
-      noteBody: "Chào mừng tới khu vực khám phá! Hoàn thành thử thách ở từng map để mở khóa rương thưởng ăn vặt & đi chơi nhé~",
+      greeting: "Phá Đảo 10 Map Rồi Nè Ngọc Trang!",
+      noteTitle: "Đồng Cỏ Xanh — Dành Cho Ngọc Trang",
+      noteBody: "Chào Ngọc Trang! Minh Đạt làm nhỏ 10 thử thách trên đồng cỏ này — vượt qua từng map để mở rương nhận phiếu ăn vặt & đi chơi nha~",
       giftMessage:
-        "Chúc cậu lúc nào cũng vui vẻ, cười nhiều và gặp toàn chuyện may mắn!\nChơi hết 10 map rồi thì nhớ giữ lại đống phiếu thưởng này nhé — hôm nào rảnh tụi mình đi ăn với đi dạo một bữa cho đúng thủ tục :)",
+        "Chúc Ngọc Trang lúc nào cũng vui vẻ, cười nhiều và gặp toàn chuyện may mắn!\nChơi hết 10 map rồi thì nhớ giữ lại đống phiếu thưởng này nhé — hôm nào rảnh Minh Đạt qua đón đi ăn với đi dạo một bữa cho đúng thủ tục :)",
       skyMode: "twilight",
-      memories: [
-        {
-          id: "m1",
-          title: "Trạm Khởi Hành",
-          caption: "Bắt đầu chuyến dạo chơi săn phiếu ăn vặt trên đồng cỏ.",
-          x: -10.5,
-          z: -6.5,
-          hairColor: "#4a2c40",
-          outfitColor: "#f472b6",
-          bgTop: "#fce7f3",
-          bgBottom: "#ddd6fe",
-          accents: "hearts",
-          customImage: null
-        },
-        {
-          id: "m2",
-          title: "Góc Chill Gió Mát",
-          caption: "Đứng đây hóng gió một chút rồi chạy tiếp qua rương quà nha.",
-          x: 10.5,
-          z: -6.5,
-          hairColor: "#3b2838",
-          outfitColor: "#fb7185",
-          bgTop: "#e0f2fe",
-          bgBottom: "#fbcfe8",
-          accents: "sparkles",
-          customImage: null
-        },
-        {
-          id: "m3",
-          title: "Đồi Cỏ Xanh",
-          caption: "Cảnh đẹp thế này mà không đi dạo cùng ai đó thì hơi phí.",
-          x: -14.0,
-          z: -14.5,
-          hairColor: "#58355e",
-          outfitColor: "#c084fc",
-          bgTop: "#fef3c7",
-          bgBottom: "#fbcfe8",
-          accents: "petals",
-          customImage: null
-        },
-        {
-          id: "m4",
-          title: "Bầu Trời Đêm Sao",
-          caption: "Lâu lâu đổi gió ngắm sao trên map một chút cho đỡ căng thẳng.",
-          x: 14.0,
-          z: -14.5,
-          hairColor: "#2e1f3d",
-          outfitColor: "#60a5fa",
-          bgTop: "#ede9fe",
-          bgBottom: "#bae6fd",
-          accents: "stars",
-          customImage: null
-        },
-        {
-          id: "m5",
-          title: "Trạm Nạp Năng Lượng",
-          caption: "Chơi game mệt rồi thì nhớ đổi phiếu trà sữa ở rương nha!",
-          x: -11.5,
-          z: -22.5,
-          hairColor: "#6b3e4e",
-          outfitColor: "#f9a8d4",
-          bgTop: "#ffedd5",
-          bgBottom: "#fce7f3",
-          accents: "hearts",
-          customImage: null
-        },
-        {
-          id: "m6",
-          title: "Khoảnh Khắc Bình Yên",
-          caption: "Tự nhiên thấy mấy lúc nói chuyện phiếm cũng vui phết.",
-          x: 11.5,
-          z: -22.5,
-          hairColor: "#432842",
-          outfitColor: "#a78bfa",
-          bgTop: "#d1fae5",
-          bgBottom: "#e0e7ff",
-          accents: "sparkles",
-          customImage: null
-        },
-        {
-          id: "m7",
-          title: "Vườn Bướm Ánh Sao",
-          caption: "Bấm phím F vung vợt bắt bướm thử xem có trúng không nào.",
-          x: -17.5,
-          z: -2.0,
-          hairColor: "#523249",
-          outfitColor: "#f43f5e",
-          bgTop: "#fae8ff",
-          bgBottom: "#fed7aa",
-          accents: "petals",
-          customImage: null
-        },
-        {
-          id: "m8",
-          title: "Một Chiếc Hẹn Nhỏ",
-          caption: "Tích đủ phiếu rồi thì hôm nào triển khai kèo ăn vặt thôi!",
-          x: 17.5,
-          z: -2.0,
-          hairColor: "#3a243b",
-          outfitColor: "#ec4899",
-          bgTop: "#dbeafe",
-          bgBottom: "#f5d0fe",
-          accents: "stars",
-          customImage: null
-        },
-        {
-          id: "m9",
-          title: "Chặng Nước Rút",
-          caption: "Sắp tới map cuối rồi, cố lên người chơi hệ khéo tay!",
-          x: -8.5,
-          z: -31.0,
-          hairColor: "#4f2d48",
-          outfitColor: "#fb923c",
-          bgTop: "#fef9c3",
-          bgBottom: "#fbcfe8",
-          accents: "hearts",
-          customImage: null
-        },
-        {
-          id: "m10",
-          title: "Cổng Về Đích",
-          caption: "Chúc mừng tới trạm cuối — phần thưởng xịn nhất nằm ở rương phía trước!",
-          x: 8.5,
-          z: -31.0,
-          hairColor: "#362038",
-          outfitColor: "#e879f9",
-          bgTop: "#fce7f3",
-          bgBottom: "#c7d2fe",
-          accents: "sparkles",
-          customImage: null
-        }
-      ]
+      memories: MEMORY_PRESET_STYLES.map((style, idx) => {
+        const userItem = DANH_SACH_ANH[idx] || {};
+        return {
+          id: `m${idx + 1}`,
+          title: userItem.title || `Góc Check-in #${idx + 1}`,
+          caption: userItem.caption || "Một góc chill trên đồng cỏ xanh.",
+          x: style.x,
+          z: style.z,
+          hairColor: style.hairColor,
+          outfitColor: style.outfitColor,
+          bgTop: style.bgTop,
+          bgBottom: style.bgBottom,
+          accents: style.accents,
+          customImage: userItem.imageUrl || null
+        };
+      })
     };
 
     const GIFT_POS = { x: 0, z: -27 };
@@ -739,10 +689,10 @@
         hazardSpeed: 0,
         windForce: 0,
         giftMoves: false,
-        wishGreeting: "Qua Màn 1 Rồi Nha!",
-        wishText: "Chúc cậu một ngày thật nhiều năng lượng và lúc nào cũng tươi tắn!\nMở màn nhẹ nhàng tặng cậu một phiếu giải khát lấy tinh thần chơi tiếp nha~",
+        wishGreeting: "Qua Màn 1 Rồi Nha Ngọc Trang!",
+        wishText: "Chúc Ngọc Trang một ngày thật nhiều năng lượng và lúc nào cũng tươi tắn!\nMở màn nhẹ nhàng Minh Đạt tặng cậu một phiếu giải khát lấy tinh thần chơi tiếp nha~",
         rewardTitle: "🧋 1 Ly Trà Sữa Full Topping",
-        rewardDesc: "Trà sữa trân châu đường đen hoặc vị bất kỳ cậu thích — tớ khao!"
+        rewardDesc: "Trà sữa trân châu đường đen hoặc vị bất kỳ Ngọc Trang thích — Minh Đạt khao!"
       },
       {
         level: 2,
@@ -758,7 +708,7 @@
         windForce: 0.35,
         giftMoves: false,
         wishGreeting: "Qua Màn 2 Rồi Nha!",
-        wishText: "Tay nhanh mắt lẹ ghê, bắt bướm chuẩn không trượt phát nào!\nChúc cậu lúc nào cũng vui vẻ và gặp nhiều chuyện hay ho nhé.",
+        wishText: "Ngọc Trang tay nhanh mắt lẹ ghê, bắt bướm chuẩn không trượt phát nào!\nChúc cậu lúc nào cũng vui vẻ và gặp nhiều chuyện hay ho nhé.",
         rewardTitle: "🍗 1 Phần Chân Gà Sả Tắc / Nướng",
         rewardDesc: "Chân gà giòn rụm chấm muối ớt xanh — hôm nào rảnh đi nhâm nhi nha!"
       },
@@ -775,9 +725,9 @@
         windForce: 0.5,
         giftMoves: false,
         wishGreeting: "Qua Màn 3 Rồi Nha!",
-        wishText: "Trí nhớ siêu đỉnh! Lật thẻ nhanh như chớp luôn.\nMong là cậu cũng nhớ lịch hôm nào rảnh để đi đổi mấy tấm phiếu này nha :)",
+        wishText: "Trí nhớ siêu đỉnh! Lật thẻ nhanh như chớp luôn.\nMong là Ngọc Trang cũng nhớ lịch hôm nào rảnh để đi đổi mấy tấm phiếu này với Minh Đạt nha :)",
         rewardTitle: "🎡 1 Buổi Đi Chơi Dạo Phố / Xem Phim",
-        rewardDesc: "Đi dạo hóng gió, lượn phố hoặc xem bộ phim cậu chọn!"
+        rewardDesc: "Đi dạo hóng gió, lượn phố hoặc xem bộ phim Ngọc Trang chọn!"
       },
       {
         level: 4,
@@ -792,9 +742,9 @@
         windForce: 0.8,
         giftMoves: false,
         wishGreeting: "Qua Màn 4 Rồi Nha!",
-        wishText: "Cảm âm chuẩn ghê! Chúc cậu ngày nào cũng vui tươi, ăn ngon ngủ kỹ và không bị deadline dí nhé.",
+        wishText: "Cảm âm chuẩn ghê! Chúc Ngọc Trang ngày nào cũng vui tươi, ăn ngon ngủ kỹ và không bị deadline dí nhé.",
         rewardTitle: "🍜 1 Bữa Đi Ăn Món Cậu Thích",
-        rewardDesc: "Bún đậu, lẩu, nướng hay đồ Hàn — chỉ cần cậu chốt món là đi!"
+        rewardDesc: "Bún đậu, lẩu, nướng hay đồ Hàn — chỉ cần Ngọc Trang chốt món là đi!"
       },
       {
         level: 5,
@@ -809,7 +759,7 @@
         windForce: 1.1,
         giftMoves: true,
         wishGreeting: "Qua Màn 5 Rồi Nha!",
-        wishText: "Được nửa chặng đường rồi đó! Phản xạ của cậu tốt thật — chẳng bù cho tớ mỗi lần nhắn tin với cậu là hay nghĩ mãi mới dám gửi :)",
+        wishText: "Được nửa chặng đường rồi đó! Phản xạ của Ngọc Trang tốt thật — chẳng bù cho Minh Đạt mỗi lần nhắn tin với cậu là hay nghĩ mãi mới dám gửi :)",
         rewardTitle: "🧋🍗 Combo Trà Sữa + Chân Gà",
         rewardDesc: "Vừa uống trà sữa vừa gặm chân gà tám chuyện trên trời dưới biển!"
       },
@@ -826,7 +776,7 @@
         windForce: 1.35,
         giftMoves: true,
         wishGreeting: "Qua Màn 6 Rồi Nha!",
-        wishText: "Ghép chữ chuẩn không cần chỉnh! Coi như cậu đã đọc được chút ý đồ của người làm game rồi đó nha~",
+        wishText: "Ghép chữ chuẩn không cần chỉnh! Coi như Ngọc Trang đã đọc được chút ý đồ của Minh Đạt rồi đó nha~",
         rewardTitle: "🍰 1 Buổi Cafe Bánh Ngọt",
         rewardDesc: "Quán xinh thoáng mát để ngồi chill và chụp vài tấm hình đẹp!"
       },
@@ -843,7 +793,7 @@
         windForce: 1.6,
         giftMoves: true,
         wishGreeting: "Qua Màn 7 Rồi Nha!",
-        wishText: "Vừa khéo tay lại vừa lanh trí nữa!\nChúc cậu lúc nào cũng rạng rỡ, tự tin và gặp toàn điều thuận lợi nhé.",
+        wishText: "Vừa khéo tay lại vừa lanh trí nữa!\nChúc Ngọc Trang lúc nào cũng rạng rỡ, tự tin và gặp toàn điều thuận lợi nhé.",
         rewardTitle: "🍢 1 Chầu Ăn Vặt Thả Ga",
         rewardDesc: "Bánh tráng trộn, xiên nướng, trà chanh — ăn no mới về!"
       },
@@ -860,7 +810,7 @@
         windForce: 1.85,
         giftMoves: true,
         wishGreeting: "Qua Màn 8 Rồi Nha!",
-        wishText: "Chỉ còn 2 map nữa thôi! Cảm ơn cậu vì đã chịu khó chơi tới tận đây — chứng tỏ cũng khá hợp cạ với tớ đúng không nào :)",
+        wishText: "Chỉ còn 2 map nữa thôi! Cảm ơn Ngọc Trang vì đã chịu khó chơi tới tận đây — chứng tỏ cũng khá hợp cạ với Minh Đạt đúng không nào :)",
         rewardTitle: "🎢 1 Chuyến Đi Chơi Cuối Tuần",
         rewardDesc: "Khu vui chơi, công viên hoặc lượn một vòng đổi gió cuối tuần!"
       },
@@ -877,9 +827,9 @@
         windForce: 2.3,
         giftMoves: true,
         wishGreeting: "Qua Màn 9 Rồi Nha!",
-        wishText: "Né bão siêu đỉnh luôn! Vượt qua được màn khó nhằn này thì xứng đáng nhận thêm một bữa thật ngon nha!",
+        wishText: "Ngọc Trang né bão siêu đỉnh luôn! Vượt qua được màn khó nhằn này thì xứng đáng nhận thêm một bữa thật ngon từ Minh Đạt nha!",
         rewardTitle: "🍲 1 Bữa Lẩu / Nướng Hoành Tráng",
-        rewardDesc: "Ăn no căng bụng kèm đồ uống tráng miệng — tớ lo hết!"
+        rewardDesc: "Ăn no căng bụng kèm đồ uống tráng miệng — Minh Đạt lo hết!"
       },
       {
         level: 10,
@@ -894,11 +844,11 @@
         hazardSpeed: 6.0,
         windForce: 2.5,
         giftMoves: true,
-        wishGreeting: "Phá Đảo 10 Map Rồi Nè!",
+        wishGreeting: "Phá Đảo 10 Map Rồi Nè Ngọc Trang!",
         wishText:
-          "Chúc cậu lúc nào cũng vui vẻ, cười nhiều và gặp toàn chuyện may mắn!\nChơi hết 10 map rồi thì nhớ giữ lại đống phiếu thưởng này nhé — hôm nào rảnh tụi mình đi ăn với đi dạo một bữa cho đúng thủ tục :)",
+          "Chúc Ngọc Trang lúc nào cũng vui vẻ, cười nhiều và gặp toàn chuyện may mắn!\nChơi hết 10 map rồi thì nhớ giữ lại đống phiếu thưởng này nhé — hôm nào rảnh Minh Đạt qua đón đi ăn với đi dạo một bữa cho đúng thủ tục :)",
         rewardTitle: "👑 Vé VIP: Đi Chơi + Đi Ăn + Trà Sữa + Chân Gà",
-        rewardDesc: "Full combo đặc quyền mở khóa sau khi phá đảo 10 map!"
+        rewardDesc: "Full combo đặc quyền Minh Đạt dành tặng Ngọc Trang sau khi phá đảo 10 map!"
       }
     ];
 
@@ -2779,8 +2729,8 @@
             correct: 1
           },
           {
-            q: "Câu 3: Ai là người cặm cụi làm trò chơi 10 map này cho cậu chơi?",
-            options: ["Người đang rủ cậu đi chơi đó :)", "Siêu nhân Gao", "Ông Bụt"],
+            q: "Câu 3: Ai là người cặm cụi làm trò chơi 10 map này cho Ngọc Trang chơi?",
+            options: ["Minh Đạt đang rủ cậu đi chơi đó :)", "Siêu nhân Gao", "Ông Bụt"],
             correct: 0
           }
         ];
@@ -3086,7 +3036,7 @@
       sceneOwnedByHer = true;
       syncConfigToUI();
       triggerGiftSparkleBurst(giftGroup.position.x, 1.25, giftGroup.position.z);
-      setBottomToastText("Khung cảnh này giờ thuộc về cậu :)");
+      setBottomToastText("Khung cảnh này giờ thuộc về Ngọc Trang :)");
       soundEngine.playSparkleChime(1174.66);
     }
 
@@ -3100,9 +3050,9 @@
       } else if (target.type === "boy") {
         const stage = getCurrentStage();
         if (!isStageUnlocked(stage)) {
-          setBottomToastText(`💬 Cậu bạn nhắn: "Hoàn thành thử thách Map ${stage.level} đi, có bất ngờ nhỏ cho cậu đó!"`);
+          setBottomToastText(`💬 Minh Đạt nhắn: "Ngọc Trang hoàn thành thử thách Map ${stage.level} đi, có bất ngờ nhỏ cho cậu đó!"`);
         } else {
-          setBottomToastText(`💬 Cậu bạn nhắn: "Mở khóa rồi kìa! Xem trong hộp quà có gì nha~"`);
+          setBottomToastText(`💬 Minh Đạt nhắn: "Mở khóa rồi kìa! Ngọc Trang xem trong rương có gì nha~"`);
         }
         soundEngine.playSparkleChime(783.99);
       }
@@ -3600,7 +3550,7 @@
           proximityBarEl.classList.remove("hidden");
         } else if (distToBoy < 3.2) {
           nearestInteractable = { type: "boy" };
-          proximityLabelEl.textContent = "Trò chuyện cùng cậu bạn";
+          proximityLabelEl.textContent = "Trò chuyện cùng Minh Đạt";
           proximityBarEl.classList.remove("hidden");
         } else {
           proximityBarEl.classList.add("hidden");
@@ -3622,7 +3572,7 @@
           new THREE.Vector3(boyGroup.position.x, boyGroup.position.y + 2.05, boyGroup.position.z),
           distToGift < 14,
           isStageUnlocked(activeStage)
-            ? "Mở rương nhận phiếu thưởng ăn vặt nha!"
+            ? "Ngọc Trang mở rương nhận phiếu thưởng nha!"
             : activeStage.objectiveLabel
         );
       } else {
